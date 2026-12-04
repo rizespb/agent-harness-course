@@ -1,19 +1,26 @@
 """Урок 1. Один вызов модели: сообщения, роли, токены, стоимость, стриминг.
 
-    python examples/01_hello_llm.py                 # без ключа (mock)
-    LLM_PROVIDER=anthropic LLM_MODEL=<id> LLM_API_KEY=... python examples/01_hello_llm.py
-    LLM_PROVIDER=openai LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=qwen3 python examples/01_hello_llm.py
+python examples/01_hello_llm.py                 # без ключа (mock)
+LLM_PROVIDER=anthropic LLM_MODEL=<id> LLM_API_KEY=... python examples/01_hello_llm.py
+LLM_PROVIDER=openai LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=qwen3 python examples/01_hello_llm.py
 """
+
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from harness import Reply, ScriptedLLM, from_env  # noqa: E402
 
-mock = ScriptedLLM([
-    Reply("Харнес — это всё, что окружает модель: цикл, инструменты, контекст, память и интерфейс."),
-    Reply("Модель — двигатель. Харнес — машина вокруг него: руль, колёса, тормоза и навигатор."),
-])
+mock = ScriptedLLM(
+    [
+        Reply(
+            "Харнес — это всё, что окружает модель: цикл, инструменты, контекст, память и интерфейс."
+        ),
+        Reply(
+            "Модель — двигатель. Харнес — машина вокруг него: руль, колёса, тормоза и навигатор."
+        ),
+    ]
+)
 llm = from_env(fallback=mock)
 print(f"Провайдер: {llm.name}\n")
 
@@ -41,4 +48,6 @@ print()
 price_in, price_out = 3.0, 15.0
 cost = r.input_tokens / 1e6 * price_in + r.output_tokens / 1e6 * price_out
 print(f"\nСтоимость первого вызова ≈ ${cost:.6f}")
-print("Заметь: каждый следующий вызов платит за ВСЮ историю заново — поэтому контекст надо беречь.")
+print(
+    "Заметь: каждый следующий вызов платит за ВСЮ историю заново — поэтому контекст надо беречь."
+)
